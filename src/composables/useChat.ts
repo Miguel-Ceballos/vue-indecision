@@ -30,7 +30,7 @@ export const useChat = () => {
     // Evaluar si termina con ?
     if (!text.endsWith('?')) return;
 
-    await sleep(3);
+    await sleep();
 
     const {answer, image} = await getHerResponse();
 

@@ -1,16 +1,29 @@
 <script setup lang="ts">
 import ChatBubble from '@/components/chat/ChatBubble.vue';
 import type { ChatMessage } from '@/interfaces/chat-message.interface.ts'
+import { ref, watch } from 'vue'
 
 interface Props {
   messages: ChatMessage[];
 }
 
-defineProps<Props>();
+const props = defineProps<Props>();
+const { messages } = props;
+
+const chatRef = ref<HTMLDivElement|null>(null);
+
+watch(messages, () => {
+  chatRef.value?.scrollTo({
+    top: chatRef.value.scrollHeight,
+    behavior: 'smooth',
+  });
+}, {
+  flush: 'post',
+});
 </script>
 
 <template>
-  <div class="flex-1 w-[30rem] overflow-y-auto p-4">
+  <div ref="chatRef" class="flex-1 w-[30rem] overflow-y-auto p-4">
     <div class="flex flex-col space-y-2">
       <!-- Messages go here -->
       <ChatBubble
